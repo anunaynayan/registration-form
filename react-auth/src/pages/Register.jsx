@@ -32,16 +32,21 @@ export default function Register() {
     useForm({ resolver: yupResolver(schema) });
 
   const onSubmit = (data) => {
-    const users = getUsers();
-    if (users.some(u => u.email === data.email)) {
-      alert("User already exists");
-      return;
-    }
-    users.push(data);
-    setUsers(users);
-    alert("Registered successfully");
-    navigate("/login");
-  };
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const userExists = users.some((u) => u.email === data.email);
+  if (userExists) {
+    alert("User already exists. Please login.");
+    return;
+  }
+
+  users.push(data);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Registration successful!");
+  navigate("/login");
+};
+
 
   return (
     <div className="auth-box">

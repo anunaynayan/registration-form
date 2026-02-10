@@ -8,17 +8,21 @@ export default function Login() {
   const { register, handleSubmit } = useForm();
 
   const onSubmit = (data) => {
-    const users = getUsers();
-    const user = users.find(
-      u => u.email === data.email && u.password === data.password
-    );
+  const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    if (user) {
-      alert("Welcome " + user.fname);
-    } else {
-      alert("Invalid credentials");
-    }
-  };
+  const matchedUser = users.find(
+    (u) => u.email === data.email && u.password === data.password
+  );
+
+  if (!matchedUser) {
+    alert("Invalid email or password");
+    return;
+  }
+
+  localStorage.setItem("loggedInUser", JSON.stringify(matchedUser));
+  navigate("/dashboard");
+};
+
 
   return (
     <div className="auth-box">
